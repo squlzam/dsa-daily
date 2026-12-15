@@ -1,23 +1,21 @@
 import { describe, it, expect } from "vitest";
-import { isPalindrome } from "./solution";
+import { isPalindrome, isPalindromeO1 } from "./solution";
 
-describe("isPalindrome", () => {
-  it("handles the classic sentence", () => {
-    expect(isPalindrome("A man, a plan, a canal: Panama")).toBe(true);
-  });
-  it("returns false for a non palindrome", () => {
-    expect(isPalindrome("race a car")).toBe(false);
-  });
-  it("treats a string of only spaces as a palindrome", () => {
-    expect(isPalindrome(" ")).toBe(true);
-  });
-  it("ignores upper and lower case", () => {
-    expect(isPalindrome("Madam")).toBe(true);
-  });
-  it("counts numbers as characters", () => {
-    expect(isPalindrome("0P")).toBe(false);
-  });
-  it("works for a single character", () => {
-    expect(isPalindrome("a")).toBe(true);
+const cases: [string, boolean][] = [
+  ["A man, a plan, a canal: Panama", true],
+  ["race a car", false],
+  [" ", true],
+  ["Madam", true],
+  ["0P", false],
+  ["a", true],
+  [".,", true],
+];
+
+describe.each([
+  ["isPalindrome", isPalindrome],
+  ["isPalindromeO1", isPalindromeO1],
+])("%s", (_, fn) => {
+  it.each(cases)("%j should be %s", (input, expected) => {
+    expect(fn(input)).toBe(expected);
   });
 });
